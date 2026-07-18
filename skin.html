@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gorvia</title>
+
+<style>
+    
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#f8f5f1;
+color:#3b3028;
+line-height:1.7;
+}
+
+/* Header */
+
+header{
+background:linear-gradient(135deg,#c2a878,#b09367,#9c7b4f);
+padding:45px 20px;
+text-align:center;
+color:white;
+box-shadow:0 5px 20px rgba(0,0,0,.12);
+}
+
+header h1{
+font-size:55px;
+letter-spacing:2px;
+font-weight:700;
+margin-bottom:10px;
+}
+
+header p{
+font-size:18px;
+font-weight:300;
+}
+
+/* Navigation */
+
+nav{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:35px;
+padding:18px;
+background:white;
+position:sticky;
+top:0;
+z-index:999;
+box-shadow:0 2px 12px rgba(0,0,0,.08);
+}
+
+nav a{
+text-decoration:none;
+color:#7a5c3e;
+font-size:17px;
+font-weight:600;
+transition:.3s;
+padding:8px 5px;
+}
+
+nav a:hover{
+color:#c2a878;
+}
+
+/* Sections */
+
+section{
+padding:70px 8%;
+}
+
+section h2{
+font-size:34px;
+margin-bottom:25px;
+color:#7a5c3e;
+}
+
+/* Hero */
+
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:60px;
+flex-wrap:wrap;
+}
+
+.hero-text{
+flex:1;
+}
+
+.hero-text h2{
+font-size:42px;
+margin-bottom:20px;
+line-height:1.3;
+}
+
+.hero-text p{
+font-size:18px;
+color:#666;
+}
+
+.hero img{
+flex:1;
+max-width:520px;
+width:100%;
+border-radius:18px;
+box-shadow:0 12px 30px rgba(0,0,0,.12);
+transition:.4s;
+}
+
+.hero img:hover{
+transform:scale(1.03);
+}
+
+/* Product Grid */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+margin-top:30px;
+}
+
+/* Product Card */
+
+.card{
+background:#ffffff;
+border-radius:18px;
+padding:18px;
+text-align:center;
+box-shadow:0 8px 18px rgba(0,0,0,0.08);
+transition:all .35s ease;
+border:1px solid #eee5d8;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 18px 35px rgba(0,0,0,0.12);
+}
+
+.card img{
+width:100%;
+height:240px;
+object-fit:cover;
+border-radius:14px;
+transition:.4s;
+}
+
+.card:hover img{
+transform:scale(1.05);
+}
+
+.card h3{
+margin:18px 0 10px;
+font-size:22px;
+font-weight:600;
+color:#7a5c3e;
+}
+
+.card p{
+font-size:15px;
+color:#666;
+line-height:1.7;
+}
+
+/* Routine */
+
+.routine{
+background:white;
+border-radius:20px;
+padding:40px;
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.routine ul{
+list-style:none;
+}
+
+.routine li{
+padding:14px 0;
+font-size:18px;
+border-bottom:1px solid #ececec;
+}
+
+.routine li:last-child{
+border:none;
+}
+
+/* Reviews */
+
+.testimonials{
+background:#f6f1ea;
+padding:45px;
+border-radius:20px;
+}
+
+.testimonial{
+background:white;
+padding:25px;
+margin-bottom:20px;
+border-radius:15px;
+box-shadow:0 6px 15px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.testimonial:hover{
+transform:translateX(8px);
+}
+
+.testimonial p{
+font-size:17px;
+color:#555;
+font-style:italic;
+margin-bottom:12px;
+}
+
+.testimonial strong{
+color:#7a5c3e;
+font-size:16px;
+}
+
+/* Skin Tips */
+
+#tips .card{
+padding:25px;
+}
+
+#tips h3{
+font-size:22px;
+margin-bottom:12px;
+}
+/* Newsletter */
+
+.newsletter{
+background:linear-gradient(135deg,#c2a878,#a89060);
+padding:60px 30px;
+text-align:center;
+border-radius:20px;
+color:white;
+box-shadow:0 10px 25px rgba(0,0,0,.12);
+}
+
+.newsletter h2{
+font-size:34px;
+margin-bottom:15px;
+color:white;
+}
+
+.newsletter p{
+font-size:17px;
+margin-bottom:30px;
+opacity:.95;
+}
+
+.newsletter input{
+width:320px;
+max-width:90%;
+padding:14px 18px;
+border:none;
+border-radius:30px;
+font-size:16px;
+outline:none;
+margin-right:10px;
+box-shadow:0 5px 12px rgba(0,0,0,.08);
+}
+
+.newsletter button{
+padding:14px 30px;
+border:none;
+border-radius:30px;
+background:#6f573c;
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+.newsletter button:hover{
+background:#4f3d29;
+transform:translateY(-2px);
+}
+
+/* Footer */
+
+footer{
+background:#8f7550;
+color:white;
+padding:25px;
+text-align:center;
+font-size:16px;
+letter-spacing:.5px;
+margin-top:50px;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+background:#b79a70;
+border-radius:20px;
+}
+
+::-webkit-scrollbar-track{
+background:#f3eee7;
+}
+
+.shop-btn{
+margin-top:25px;
+padding:14px 32px;
+background:#a89060;
+color:white;
+border:none;
+border-radius:30px;
+font-size:17px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+.shop-btn:hover{
+background:#7f6744;
+}
+.stars{
+color:gold;
+font-size:22px;
+margin-bottom:12px;
+}
+.price{
+font-size:24px;
+font-weight:bold;
+color:#a89060;
+margin-top:12px;
+}
+.buy-btn{
+margin-top:15px;
+padding:12px 25px;
+background:#c2a878;
+color:white;
+border:none;
+border-radius:25px;
+cursor:pointer;
+font-weight:600;
+transition:.3s;
+}
+
+.buy-btn:hover{
+background:#9e875f;
+}
+
+.checkout{
+
+margin:70px 8%;
+background:white;
+padding:50px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+.checkout h2{
+
+text-align:center;
+font-size:36px;
+color:#7a5c3e;
+margin-bottom:10px;
+
+}
+
+.checkout-text{
+
+text-align:center;
+color:#666;
+margin-bottom:40px;
+
+}
+
+.checkout-container{
+
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:40px;
+
+}
+
+.billing-form{
+
+background:#faf8f4;
+padding:30px;
+border-radius:18px;
+
+}
+
+.billing-form h3{
+
+margin-bottom:25px;
+color:#7a5c3e;
+
+}
+
+.billing-form form{
+
+display:flex;
+flex-direction:column;
+gap:18px;
+
+}
+
+.billing-form input,
+.billing-form textarea,
+.billing-form select{
+
+padding:15px;
+font-size:16px;
+border:1px solid #ddd;
+border-radius:10px;
+outline:none;
+transition:.3s;
+
+}
+
+.billing-form input:focus,
+.billing-form textarea:focus,
+.billing-form select:focus{
+
+border-color:#c2a878;
+
+}
+
+.billing-form button{
+
+padding:16px;
+background:#a89060;
+color:white;
+border:none;
+font-size:18px;
+font-weight:bold;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+
+}
+
+.billing-form button:hover{
+
+background:#876b46;
+
+}
+
+.order-summary{
+
+background:#faf8f4;
+padding:30px;
+border-radius:18px;
+height:fit-content;
+
+}
+
+.order-summary h3{
+
+margin-bottom:25px;
+color:#7a5c3e;
+
+}
+
+.summary-item,
+.summary-total{
+
+display:flex;
+justify-content:space-between;
+margin:15px 0;
+font-size:17px;
+
+}
+
+.summary-total{
+
+font-size:22px;
+font-weight:bold;
+color:#7a5c3e;
+
+}
+
+.payment-icons{
+
+margin-top:25px;
+display:flex;
+justify-content:space-between;
+font-size:18px;
+
+}
+
+.secure{
+
+margin-top:25px;
+text-align:center;
+color:green;
+font-weight:600;
+
+}
+
+@media(max-width:900px){
+
+.checkout-container{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+/* Responsive */
+
+@media(max-width:992px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+}
+
+.hero img{
+max-width:100%;
+}
+
+.hero-text{
+width:100%;
+}
+
+.cards{
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+
+}
+
+@media(max-width:768px){
+
+header h1{
+font-size:42px;
+}
+
+header p{
+font-size:16px;
+}
+
+nav{
+flex-wrap:wrap;
+gap:18px;
+padding:15px;
+}
+
+nav a{
+font-size:15px;
+}
+
+section{
+padding:50px 6%;
+}
+
+.hero-text h2{
+font-size:32px;
+}
+
+.hero-text p{
+font-size:16px;
+}
+
+.newsletter input{
+width:100%;
+margin:0 0 15px 0;
+}
+
+.newsletter button{
+width:100%;
+}
+
+}
+
+@media(max-width:480px){
+
+header{
+padding:35px 15px;
+}
+
+header h1{
+font-size:34px;
+}
+
+section h2{
+font-size:28px;
+}
+
+.card img{
+height:200px;
+}
+
+.card h3{
+font-size:20px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Gorvia</h1>
+  <p>Luxury Nude Care for the Glow-Obsessed ✨</p>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#products">Products</a>
+  <a href="#routine">Routine</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#tips">Skin Type Tips</a>
+</nav>
+
+<section class="hero" id="about">
+  <div class="hero-text">
+  <h2>Skin Care Designed for Your Skin Type ✨</h2>
+
+  <p>
+    Gorvia offers carefully crafted products suitable for all skin
+    types — dry, oily, combination, and sensitive.
+  </p>
+
+  <button class="shop-btn">Shop Now</button>
+  </div>
+  <img src="skincare.png" alt="Gorvia Skin Care">
+</section>
+
+
+<section id="products">
+  <h2 style="color:#7a5c3e;">Our Best Products</h2>
+  <div class="cards">
+
+    <div class="card">
+      <img src="cleanser.png" alt="Gentle Cleanser">
+      <h3>Gentle Cleanser</h3>
+      <p>Suitable for all skin types, removes dirt without dryness.</p>
+      <p style="font-size:22px;color:#a89060;font-weight:bold;">₹399</p>
+      <button class="buy-btn">
+Add to Cart
+</button>
+    </div>
+
+    <div class="card">
+      <img src="moisturizer.png" alt="Hydrating Moisturizer">
+      <h3>Hydrating Moisturizer</h3>
+      <p>Perfect for dry & normal skin.</p>
+      <p style="font-size:22px;color:#a89060;font-weight:bold;">₹499</p>
+      <button class="buy-btn">
+Add to Cart
+</button>
+    </div>
+
+    <div class="card">
+      <img src="serum.png" alt="Vitamin C Serum">
+      <h3>Vitamin C Serum</h3>
+      <p>Brightens skin and evens tone.</p>
+      <p style="font-size:22px;color:#a89060;font-weight:bold;">₹699</p>
+      <button class="buy-btn">
+Add to Cart
+</button>
+    </div>
+
+    <div class="card">
+      <img src="sunscreen.png" alt="Matte Sunscreen">
+      <h3>Matte Sunscreen</h3>
+      <p>Ideal for oily & combination skin.</p>
+      <p style="font-size:22px;color:#a89060;font-weight:bold;">₹599</p>
+      <button class="buy-btn">
+Add to Cart
+</button>
+    </div>
+
+    <div class="card">
+      <img src="cream.png" alt="Night Repair Cream">
+      <h3>Night Repair Cream</h3>
+      <p>Deep nourishment while you sleep.</p>
+      <p style="font-size:22px;color:#a89060;font-weight:bold;">₹649</p><button class="buy-btn">
+Add to Cart
+</button>
+    </div>
+
+    <div class="card">
+      <img src="toner.png" alt="Soothing Toner">
+      <h3>Soothing Toner</h3>
+      <p>Best for sensitive skin types.</p>
+      <p style="font-size:22px;color:#a89060;font-weight:bold;">₹449</p>
+      <button class="buy-btn">
+Add to Cart
+</button>
+    </div>
+
+    <div class="card">
+      <img src="mask.png" alt="Nourishing Face Mask">
+      <h3>Nourishing Face Mask</h3>
+      <p>Deeply cleanses pores and restores natural glow.</p>
+      <p style="font-size:22px;color:#a89060;font-weight:bold;">₹549</p>
+      <button class="buy-btn">
+Add to Cart
+</button>
+    </div>
+
+  </div>
+</section>
+
+<section id="routine" class="routine">
+  <h2 style="color:#7a5c3e;">Daily Skin Care Routine 🧴</h2>
+  <ul>
+    <li>🌞 Morning: Cleanser → Serum → Moisturizer → Sunscreen</li>
+    <li>🌙 Night: Cleanser → Toner → Night Cream</li>
+    <li>🧖 Weekly: Mask & Gentle Exfoliation</li>
+  </ul>
+</section>
+
+<section id="reviews" class="testimonials">
+  <h2 style="color:#7a5c3e;">Customer Reviews 💬</h2>
+
+  <div class="testimonial">
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>"My dry skin finally feels nourished without being heavy."</p>
+
+<strong>- Pragati</strong>
+
+</div>
+
+  <div class="testimonial">
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>"Perfect for oily skin, no breakouts at all."</p>
+
+<strong>- Manjot</strong>
+
+</div>
+
+  <div class="testimonial">
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>"My sensitive skin feels calm and healthy. I love how gentle the products are."</p>
+
+<strong>- Prabh</strong>
+
+</div>
+</section>
+
+<section id="tips">
+  <h2 style="color:#7a5c3e;">Skin Type–Specific Care Tips 🌿</h2>
+  <div class="cards">
+
+    <div class="card">
+      <h3>Dry Skin</h3>
+      <p>Use creamy cleansers, rich moisturizers, and avoid over-washing.</p>
+    </div>
+
+    <div class="card">
+      <h3>Oily Skin</h3>
+      <p>Choose gel-based products and non-comedogenic sunscreen.</p>
+    </div>
+
+    <div class="card">
+      <h3>Combination Skin</h3>
+      <p>Balance hydration — light products for T-zone, rich for dry areas.</p>
+    </div>
+
+    <div class="card">
+      <h3>Sensitive Skin</h3>
+      <p>Fragrance-free products and minimal exfoliation are best.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="newsletter">
+  <h2>Join Our Glow Club ✨</h2>
+  <p>Personalized skin care tips for your skin type</p>
+  <input type="email" placeholder="Enter your email">
+  <button>Subscribe</button>
+</section>
+
+<section class="checkout">
+
+<h2>Secure Checkout</h2>
+<p class="checkout-text">
+Complete your order and we'll deliver your Gorvia products right to your doorstep.
+</p>
+
+<div class="checkout-container">
+
+<div class="billing-form">
+
+<h3>Billing Details</h3>
+
+<form>
+
+<input type="text" placeholder="Full Name" required>
+
+<input type="tel" placeholder="Phone Number" required>
+
+<input type="email" placeholder="Email Address" required>
+
+<input type="text" placeholder="City" required>
+
+<input type="text" placeholder="State" required>
+
+<input type="text" placeholder="PIN Code" required>
+
+<textarea rows="4" placeholder="Delivery Address" required></textarea>
+
+<select required>
+
+<option>Select Payment Method</option>
+
+<option>Cash on Delivery</option>
+
+<option>UPI</option>
+
+<option>Credit Card</option>
+
+<option>Debit Card</option>
+
+</select>
+
+<button type="submit">
+Place Order
+</button>
+
+</form>
+
+</div>
+
+<div class="order-summary">
+
+<h3>Order Summary</h3>
+
+<div class="summary-item">
+<span>Items</span>
+<span>7 Products</span>
+</div>
+
+<div class="summary-item">
+<span>Shipping</span>
+<span>FREE</span>
+</div>
+
+<div class="summary-item">
+<span>Estimated Delivery</span>
+<span>2-4 Days</span>
+</div>
+
+<hr>
+
+<div class="summary-total">
+<span>Total</span>
+<span>₹3844</span>
+</div>
+
+<div class="payment-icons">
+
+💳 Visa
+
+💳 Mastercard
+
+📱 UPI
+
+💵 COD
+
+</div>
+
+<p class="secure">
+🔒 100% Secure Checkout
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+  <p>© 2025 Gorvia | Nude Luxury for the Glow-Obsessed</p>
+</footer>
+
+</body>
+</html>
